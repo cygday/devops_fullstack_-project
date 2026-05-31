@@ -1,0 +1,2 @@
+[k8smaster]
+192.168.1.29 ansible_user=arzun

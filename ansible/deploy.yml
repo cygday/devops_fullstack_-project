@@ -1,0 +1,26 @@
+---
+- hosts: k8smaster
+
+  become: yes
+
+  vars:
+    image_name: "{{ image }}"
+
+  tasks:
+
+  - name: Copy deployment file
+    copy:
+      src: ../k8s/deployment.yaml
+      dest: /tmp/deployment.yaml
+
+  - name: Replace image
+    replace:
+      path: /tmp/deployment.yaml
+      regexp: 'IMAGE_NAME'
+      replace: '{{ image_name }}'
+
+  - name: Deploy application
+    command: kubectl apply -f /tmp/deployment.yaml
+
+  - name: Deploy service
+    command: kubectl apply -f /home/ubuntu/service.yaml
